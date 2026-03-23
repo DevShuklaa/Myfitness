@@ -273,11 +273,24 @@ const WorkoutModule = {
     },
 
     renderCurrentExercise(ex, idx, session) {
+        const ytLink = `https://www.youtube.com/results?search_query=how+to+do+${encodeURIComponent(ex.name)}+exercise+proper+form`;
+        const imgLink = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(ex.name)}+exercise+form`;
+        
+        const tutorialLinksHtml = `
+            <div style="display:flex;gap:8px;margin-top:6px;">
+                <a href="${ytLink}" target="_blank" class="tag tag-red" style="text-decoration:none;font-size:11px;display:inline-flex;align-items:center;gap:4px;">▶️ Video</a>
+                <a href="${imgLink}" target="_blank" class="tag tag-blue" style="text-decoration:none;font-size:11px;display:inline-flex;align-items:center;gap:4px;">🔍 Images</a>
+            </div>
+        `;
+
         if (ex.isWarmup || ex.isCore) {
             return `
                 <div class="glass-card-glow exercise-active-card">
                     <div class="exercise-header">
-                        <div class="exercise-name">${ex.name}</div>
+                        <div>
+                            <div class="exercise-name">${ex.name}</div>
+                            ${tutorialLinksHtml}
+                        </div>
                         <div class="exercise-timer-inline">
                             <span id="exercise-timer-display">${TimerModule.formatTimeSec(Math.floor(this.exerciseElapsed / 1000))}</span>
                         </div>
@@ -332,6 +345,7 @@ const WorkoutModule = {
                     <div>
                         <div class="exercise-name">🏋️ ${ex.name} ${prevHtml}</div>
                         <div class="text-sm text-muted mt-4">Target: ${ex.targetSets}×${ex.targetReps} ${ex.notes ? '· ' + ex.notes : ''}</div>
+                        ${tutorialLinksHtml}
                     </div>
                     <div class="exercise-timer-inline">
                         <span id="exercise-timer-display">${TimerModule.formatTimeSec(Math.floor(this.exerciseElapsed / 1000))}</span>
